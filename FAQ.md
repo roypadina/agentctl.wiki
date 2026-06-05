@@ -15,7 +15,7 @@
 The app is **ad-hoc signed, not notarized** (notarization needs a paid Apple Developer ID — on the roadmap). Right-click *Agent CLI Menu* in `/Applications` → **Open**, or run once:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/AgentCliMenu.app"
+xattr -dr com.apple.quarantine "/Applications/Agent CLI Menu.app"
 ```
 
 Prefer not to trust a prebuilt binary? [Build from source](Installation#from-source).

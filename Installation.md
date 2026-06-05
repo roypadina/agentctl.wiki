@@ -11,7 +11,7 @@ brew install --cask roypadina/tap/agentclimenu
 ```
 
 This:
-- moves **AgentCliMenu.app** into `/Applications`,
+- moves **Agent CLI Menu.app** into `/Applications`,
 - links **`agent-cli-menu`** and the short alias **`acm`** into your Homebrew `bin`,
 - installs **Node** if you don't already have the Homebrew formula.
 
@@ -23,7 +23,7 @@ Agent CLI Menu is **ad-hoc signed, not notarized**, so macOS blocks the first la
 - clear the quarantine flag once:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/AgentCliMenu.app"
+xattr -dr com.apple.quarantine "/Applications/Agent CLI Menu.app"
 ```
 
 See [FAQ → Is it safe?](FAQ#is-it-safe) for why it's not notarized.
@@ -39,7 +39,7 @@ npm link            # puts agent-cli-menu + acm on your PATH
 
 # optional: build the Mac GUI
 bash gui/build-app.sh
-open gui/AgentCliMenu.app
+open "gui/Agent CLI Menu.app"
 ```
 
 Then seed a starter config:
