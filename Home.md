@@ -17,14 +17,14 @@ acm  /  acm -r        # short alias, identical
 - **[Installation](Installation)** — Homebrew, from source, requirements, Gatekeeper, upgrade/uninstall.
 - **[Commands](Commands)** — `agent-cli-menu` / `acm`, `-r`, subcommands, and every keyboard shortcut.
 - **[Configuration](Configuration)** — the shared TOML: groups, tools, IDE keybinds, GUI/terminal, hotkey.
-- **[GUI](GUI)** — the menu-bar app: tabs, transcript preview, Settings editor, global hotkey.
+- **[GUI](GUI)** — the menu-bar app: tabs, details + recap, transcript preview, Settings editor, global hotkey.
 - **[Architecture](Architecture)** — how it finds, decodes, and resumes sessions; the core/cli split.
 - **[FAQ & Troubleshooting](FAQ)** — Gatekeeper, the `⚠` cwd warning, Codex, privacy, "why not tmux".
 
 ## What it does
 
 - **New** — pick a project directory (grouped, frecency-sorted, fuzzy-filtered) and launch your agent there. Open it in your IDE first, in tmux, after a `git pull`, or make a brand-new directory on the fly.
-- **Resume** — fuzzy-search every Claude Code session by name, path, or **full transcript text**, preview the conversation, and resume it in its original working directory.
+- **Resume** — fuzzy-search every Claude Code session by name, path, or **full transcript text**, preview the conversation, **recap** it with one keystroke (a cached AI summary), and resume it in its original working directory.
 
 It's **local-only** — it reads `~/.claude/` and your configured project folders, and runs no network calls of its own.
 

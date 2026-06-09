@@ -20,6 +20,7 @@ Inside the menu, `⇥` (Tab) switches between **New** and **Resume** at any time
 ```bash
 agent-cli-menu ls [--cwd <path>] [--active] [--json] [--sort updated|started|name] [--limit N]
 agent-cli-menu peek <id> [--full] [--head N --tail N]   # print a transcript
+agent-cli-menu recap <id> [--refresh]                   # AI summary of a session (cached)
 agent-cli-menu resume <id> [--yes] [--cwd <override>]   # resume by id (prefix ≥ 4 chars)
 agent-cli-menu path <id>                                # print the .jsonl path
 agent-cli-menu config --setup | --edit | --path         # manage the shared config
@@ -27,6 +28,19 @@ agent-cli-menu --help                                   # full usage
 ```
 
 `<id>` accepts a unique prefix (≥ 4 characters). `resume` launches `claude --resume <id> --dangerously-skip-permissions` in the session's working directory.
+
+### `recap` — what was this session doing?
+
+`agent-cli-menu recap <id>` prints a short AI summary of a session (what it was working on, key
+decisions, current state, open follow-ups) so you can decide whether to resume it without reading the
+whole transcript. It feeds a token-capped head+tail excerpt to `claude -p` with the cheap/fast **haiku**
+model and **caches** the result to `~/.config/agentclimenu/recaps/<id>.md` — re-running (or pressing `r`
+in the menu) is then instant. `--refresh` regenerates and overwrites the cache.
+
+| Env | Default | What |
+|---|---|---|
+| `CCSM_RECAP_MODEL` | `haiku` | Model passed to `claude -p --model …` |
+| `CCSM_CLAUDE_BIN` | `claude` | The agent binary recap shells out to |
 
 ## Keyboard — New
 
@@ -52,11 +66,15 @@ agent-cli-menu --help                                   # full usage
 | `↑` / `↓` (or `j` / `k`) | Move selection |
 | `↵` | Resume the selected session |
 | `p` | **Peek** the transcript (scroll: `↑`/`↓`, `g`/`G`, `pgup`/`pgdn`) |
+| `r` | **Recap** the highlighted session (`claude -p` · haiku, cached) |
 | `/` | Fuzzy-filter the list |
 | `s` | Full-text **search** across all transcripts |
-| `r` | Refresh sessions from disk |
+| `^r` | Refresh sessions from disk |
 | `⇥` | Switch to **New** |
 | `?` | Help overlay |
 | `q` | Quit |
+
+Highlighting a row shows a **details pane** with its full metadata (id, status, branch, started, **last
+used**, cwd) plus the recap — no need to open the session first.
 
 A **`⚠`** marks a session whose working directory couldn't be decoded with confidence — press `↵` twice to resume anyway, or use `agent-cli-menu resume <id> --cwd <path>`. See [Architecture → cwd decoding](Architecture#cwd-decoding).
