@@ -1,4 +1,4 @@
-### Agent CLI Menu
+### Agentctl
 
 - [Home](Home)
 - [Installation](Installation)

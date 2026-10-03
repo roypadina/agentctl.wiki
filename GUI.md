@@ -1,6 +1,6 @@
 # The Mac GUI
 
-A native SwiftUI menu-bar agent (look for **✦** in the menu bar). It's a thin view over the same `agent-cli-menu` back-end — it never parses your config or reads `~/.claude/` itself, so the GUI and terminal always agree.
+A native SwiftUI menu-bar agent (look for **✦** in the menu bar). It's a thin view over the same `agentctl` back-end — it never parses your config or reads `~/.claude/` itself, so the GUI and terminal always agree.
 
 ## Opening it
 
@@ -46,4 +46,4 @@ Click the **recorder** field and **press the combo** (e.g. ⌘⇧M). It only acc
 
 ## First launch
 
-The app is ad-hoc signed (not notarized) — see [Installation → Gatekeeper](Installation#first-launch-gatekeeper). If a launch/resume fails (e.g. `agent-cli-menu` isn't on `PATH`), the GUI shows an alert rather than failing silently.
+The app is ad-hoc signed (not notarized) — see [Installation → Gatekeeper](Installation#first-launch-gatekeeper). If a launch/resume fails (e.g. `agentctl` isn't on `PATH`), the GUI shows an alert rather than failing silently.

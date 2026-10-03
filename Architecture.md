@@ -6,7 +6,7 @@ A strict two-layer split keeps the logic reusable and testable.
 |---|---|
 | **`src/core/`** | Pure data — **zero** React/ink imports. Session scan & cwd-decode, streaming JSONL parse, live-PID status, git branch, the fuzzy matcher, TOML config, project scanner, launch planner. Unit-tested. |
 | **`src/cli/`** | The ink TUI (New + Resume tabs, peek, search) and the non-interactive subcommands. The only layer that touches presentation. |
-| **`gui/`** | A native SwiftUI menu-bar + window app. A thin client over `agent-cli-menu gui …` (JSON in, launch out) — imports none of the Node code. |
+| **`gui/`** | A native SwiftUI menu-bar + window app. A thin client over `agentctl gui …` (JSON in, launch out) — imports none of the Node code. |
 
 ## The GUI ↔ CLI contract
 
@@ -14,14 +14,15 @@ The GUI shells out to internal JSON commands and never reads `~/.claude` or pars
 
 | Command | Returns / does |
 |---|---|
-| `agent-cli-menu gui projects` | groups → dirs (branch, age), tools, defaultTool |
-| `agent-cli-menu gui sessions` | resumable sessions (status, cwd, branch, cwd-confidence) |
-| `agent-cli-menu gui peek --id <id>` | transcript tail as JSON turns |
-| `agent-cli-menu gui new-dir --base <d> --name <n>` | `mkdir -p`, prints `{path}` |
-| `agent-cli-menu gui launch --dir <d> [--tool <t>]` | open the tool in `<d>` in the configured terminal |
-| `agent-cli-menu gui resume --id <id>` | resume a session in the configured terminal |
-| `agent-cli-menu gui terminals` / `set-terminal` | terminal-picker read / write |
-| `agent-cli-menu gui config-get` / `config-save` | full config read / write (shared with the TUI) |
+| `agentctl gui projects` | groups → dirs (branch, age), tools, defaultTool |
+| `agentctl gui sessions` | resumable sessions (status, cwd, branch, cwd-confidence) |
+| `agentctl gui peek --id <id>` | transcript tail as JSON turns |
+| `agentctl gui new-dir --base <d> --name <n>` | `mkdir -p`, prints `{path}` |
+| `agentctl gui launch --dir <d> [--tool <t>]` | open the tool in `<d>` in the configured terminal |
+| `agentctl gui resume --id <id>` | resume a session in the configured terminal |
+| `agentctl gui profiles` / `annotate` / `recap` | Claude accounts; name/note/flags/done/hide/delete/remind/due; cached recap |
+| `agentctl gui terminals` / `set-terminal` | terminal-picker read / write |
+| `agentctl gui config-get` / `config-save` | full config read / write (shared with the TUI) |
 
 ## Session names
 

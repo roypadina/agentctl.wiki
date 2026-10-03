@@ -1,20 +1,22 @@
 # Configuration
 
-One TOML file is shared by the terminal and the GUI. Edit it by hand, with `agent-cli-menu config --edit`, or in the GUI's **Settings** — all three write the same file.
+One TOML file is shared by the terminal and the GUI. Edit it by hand, with `agentctl config --edit`, or in the GUI's **Settings** — all three write the same file.
 
 ## Location
 
 Resolved in this order (first hit wins):
 
 ```
-$AGENTCLIMENU_CONFIG
-$XDG_CONFIG_HOME/agentclimenu/config.toml
-~/.config/agentclimenu/config.toml
+$AGENTCTL_CONFIG
+$XDG_CONFIG_HOME/agentctl/config.toml
+~/.config/agentctl/config.toml
 ```
 
-`agent-cli-menu config --setup` seeds a starter; `--edit` opens it in `$EDITOR`; `--path` prints the resolved path. `~` and allow-listed `$VAR`s expand in `path` values.
+`agentctl config --setup` seeds a starter; `--edit` opens it in `$EDITOR`; `--path` prints the resolved path. `~` and allow-listed `$VAR`s expand in `path` values.
 
 > `$CLD_CONFIG` is intentionally **not** honored — a clean break from the old `cld` zsh tool, whose lax YAML/TOML could fail `smol-toml`'s strict parse. Re-seed with `--setup` if migrating.
+
+A config dir left over from the old name (`~/.config/agentclimenu`) is renamed to `~/.config/agentctl` on first run.
 
 ## Shape
 
