@@ -12,8 +12,7 @@ agentctl resume         # same as -r (with an id: resume that session)
 
 Inside the menu, `⇥` (Tab) switches between **New** and **Resume** at any time, so you can start in either and flip.
 
-> Want `cld`/`cdx`-style per-tool shortcuts? Add your own shell aliases, e.g.
-> `alias cld='agentctl'`. The tool you launch is chosen in-menu (`⇧⇥` cycles it).
+> Want per-tool shortcuts? Add your own shell aliases. The tool you launch is chosen in-menu (`⇧⇥` cycles it).
 
 ## Non-interactive subcommands
 

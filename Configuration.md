@@ -14,14 +14,10 @@ $XDG_CONFIG_HOME/agentctl/config.toml
 
 `agentctl config --setup` seeds a starter; `--edit` opens it in `$EDITOR`; `--path` prints the resolved path. `~` and allow-listed `$VAR`s expand in `path` values.
 
-> `$CLD_CONFIG` is intentionally **not** honored — a clean break from the old `cld` zsh tool, whose lax YAML/TOML could fail `smol-toml`'s strict parse. Re-seed with `--setup` if migrating.
-
-A config dir left over from the old name (`~/.config/agentclimenu`) is renamed to `~/.config/agentctl` on first run.
-
 ## Shape
 
 ```toml
-default_tool = "cld"            # which tool is preselected in New (informational)
+default_tool = "claude"          # which tool is preselected in New (informational)
 
 # ─── dir groups ── each is a section in New; `path` is scanned one level deep,
 #     sorted by `z` frecency (falls back to mtime).
@@ -32,7 +28,7 @@ color = "#6C91BF"
 
 # ─── tools ── each generates a launcher; `runs` is a shell command run in the chosen dir.
 [[tool]]
-name  = "cld"
+name  = "claude"
 runs  = "claude --dangerously-skip-permissions"
 label = " ⚡ Projects "
 color = "#6C91BF"
@@ -64,8 +60,8 @@ terminal = "default"   # "default" (system) | Terminal | iTerm | Ghostty | Warp 
 
 ## Notes
 
-- **Tool names** `cld` / `cdx` are just labels for the Claude / Codex launchers — rename them freely; they are **not** shell commands.
-- The shell variable is lowercase **`$dir`** in `runs` / IDE `cmd` (matches the old `cld`); commands run via `${SHELL:-/bin/zsh} -c`.
+- **Tool names** `claude` / `cdx` are just labels for the Claude / Codex launchers — rename them freely; they are **not** shell commands.
+- The shell variable is lowercase **`$dir`** in `runs` / IDE `cmd`; commands run via `${SHELL:-/bin/zsh} -c`.
 - **`--dangerously-skip-permissions`** is in the default Claude command because this is a launcher for your own machine. Change `runs` to drop it.
 - A colliding `[[ide]].key` on a reserved key is dropped with a warning, never a crash.
 - The **GUI hotkey** is easiest to set in Settings — click the recorder field and press the combo. See [GUI](GUI#launch-shortcut).

@@ -25,8 +25,6 @@ agentctl -r     # Resume menu
 - **New** — pick a project directory (grouped, frecency-sorted, fuzzy-filtered) and launch your agent there. Open it in your IDE first, in tmux, after a `git pull`, or make a brand-new directory on the fly.
 - **Resume** — fuzzy-search every Claude Code session by name, path, or **full transcript text**, preview the conversation, **recap** it with one keystroke (a cached AI summary), and resume it in its original working directory.
 
-Formerly **AgentCliMenu** (and before that ClaudeMenu) — renamed to agentctl; see the [FAQ](FAQ#was-this-called-agentclimenu--claudemenu).
-
 It's **local-only** — it reads `~/.claude/` and your configured project folders, and runs no network calls of its own.
 
 ## Support
