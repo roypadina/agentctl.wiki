@@ -28,6 +28,12 @@ acm  /  acm -r        # short alias, identical
 
 It's **local-only** — it reads `~/.claude/` and your configured project folders, and runs no network calls of its own.
 
+## Support
+
+If agentctl saves you clicks and tab-hunting, you can support its development — it's optional and always appreciated.
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/roypadina)
+
 ---
 
-Repo: [github.com/roypadina/AgentCliMenu](https://github.com/roypadina/AgentCliMenu) · MIT © Roy Padina · [Support on Ko-fi ☕](https://ko-fi.com/roypadina)
+Repo: [github.com/roypadina/agentctl](https://github.com/roypadina/agentctl) · MIT © Roy Padina · [Support on Ko-fi ☕](https://ko-fi.com/roypadina)

@@ -10,6 +10,8 @@
 
 ---
 
-- [Repo](https://github.com/roypadina/AgentCliMenu)
-- [Releases](https://github.com/roypadina/AgentCliMenu/releases)
+- [Repo](https://github.com/roypadina/agentctl)
+- [Releases](https://github.com/roypadina/agentctl/releases)
 - [Support ☕](https://ko-fi.com/roypadina)
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/roypadina)
