@@ -1,6 +1,6 @@
 # Agentctl
 
-**One menu for every Claude & Codex session** — start a new one in any project, or fuzzy-search and resume an old one (with a transcript preview). A terminal TUI (`agentctl`) **and** a native macOS menu-bar GUI, sharing one config.
+**One menu for every Claude & Codex session** — start a new one in any project, or fuzzy-search and resume an old one (with a transcript preview). A terminal TUI (`agentctl`).
 
 ```bash
 brew install --cask roypadina/tap/agentctl
@@ -13,12 +13,11 @@ agentctl -r     # Resume menu
 
 ## Pages
 
-- **[Installation](Installation)** — Homebrew, from source, requirements, Gatekeeper, upgrade/uninstall.
+- **[Installation](Installation)** — Homebrew, from source, requirements, upgrade/uninstall.
 - **[Commands](Commands)** — `agentctl`, `-r`, subcommands, and every keyboard shortcut.
-- **[Configuration](Configuration)** — the shared TOML: groups, tools, IDE keybinds, GUI/terminal, hotkey.
-- **[GUI](GUI)** — the menu-bar app: tabs, details + recap, transcript preview, Settings editor, global hotkey.
+- **[Configuration](Configuration)** — the TOML config: groups, tools, IDE keybinds.
 - **[Architecture](Architecture)** — how it finds, decodes, and resumes sessions; the core/cli split.
-- **[FAQ & Troubleshooting](FAQ)** — Gatekeeper, the `⚠` cwd warning, Codex, privacy, "why not tmux".
+- **[FAQ & Troubleshooting](FAQ)** — the `⚠` cwd warning, Codex, privacy, "why not tmux".
 
 ## What it does
 

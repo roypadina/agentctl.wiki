@@ -1,6 +1,6 @@
 # Configuration
 
-One TOML file is shared by the terminal and the GUI. Edit it by hand, with `agentctl config --edit`, or in the GUI's **Settings** — all three write the same file.
+One TOML file configures the terminal menu. Edit it by hand or with `agentctl config --edit`.
 
 ## Location
 
@@ -47,12 +47,6 @@ key   = "ctrl-v"
 label = "code"
 cmd   = 'code "$dir"'
 
-# ─── GUI / terminal ──
-[gui]
-terminal = "default"   # "default" (system) | Terminal | iTerm | Ghostty | Warp | kitty | WezTerm | cmux | custom
-# launch_command = 'open -a "iTerm" {{script}}'   # only for terminal = "custom"; {{script}} / {{cmd}} / {{dir}}
-# hotkey = "cmd+shift+m"                            # global shortcut to open the GUI window
-
 # ─── theme (optional) ──
 # [theme]
 # accent = "#FF9F43"
@@ -64,4 +58,4 @@ terminal = "default"   # "default" (system) | Terminal | iTerm | Ghostty | Warp 
 - The shell variable is lowercase **`$dir`** in `runs` / IDE `cmd`; commands run via `${SHELL:-/bin/zsh} -c`.
 - **`--dangerously-skip-permissions`** is in the default Claude command because this is a launcher for your own machine. Change `runs` to drop it.
 - A colliding `[[ide]].key` on a reserved key is dropped with a warning, never a crash.
-- The **GUI hotkey** is easiest to set in Settings — click the recorder field and press the combo. See [GUI](GUI#launch-shortcut).
+- An old config's `[gui]` table is ignored (the menu-bar GUI was removed in 0.11.0).

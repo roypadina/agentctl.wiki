@@ -4,7 +4,6 @@
 - [Installation](Installation)
 - [Commands](Commands)
 - [Configuration](Configuration)
-- [GUI](GUI)
 - [Architecture](Architecture)
 - [FAQ & Troubleshooting](FAQ)
 
