@@ -18,6 +18,7 @@ $XDG_CONFIG_HOME/agentctl/config.toml
 
 ```toml
 default_tool = "claude"          # which tool is preselected in New (informational)
+permission_mode = "auto"         # "auto" (default) or "bypassPermissions" (opt in to --dangerously-skip-permissions)
 
 # ─── dir groups ── each is a section in New; `path` is scanned one level deep,
 #     sorted by `z` frecency (falls back to mtime).
@@ -29,7 +30,7 @@ color = "#6C91BF"
 # ─── tools ── each generates a launcher; `runs` is a shell command run in the chosen dir.
 [[tool]]
 name  = "claude"
-runs  = "claude --dangerously-skip-permissions"
+runs  = "claude --permission-mode auto"
 label = " ⚡ Projects "
 color = "#6C91BF"
 
@@ -56,6 +57,6 @@ cmd   = 'code "$dir"'
 
 - **Tool names** `claude` / `cdx` are just labels for the Claude / Codex launchers — rename them freely; they are **not** shell commands.
 - The shell variable is lowercase **`$dir`** in `runs` / IDE `cmd`; commands run via `${SHELL:-/bin/zsh} -c`.
-- **`--dangerously-skip-permissions`** is in the default Claude command because this is a launcher for your own machine. Change `runs` to drop it.
+- **Permissions:** Claude starts and resumes with `--permission-mode auto`. Set `permission_mode = "bypassPermissions"` to use `--dangerously-skip-permissions` instead (Resume + built-in `claude` tool; an explicit `[[tool]] runs` is used verbatim).
 - A colliding `[[ide]].key` on a reserved key is dropped with a warning, never a crash.
 - An old config's `[gui]` table is ignored (the menu-bar GUI was removed in 0.11.0).

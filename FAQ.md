@@ -8,7 +8,7 @@
 
 - **Open source (MIT)** — read or build every line.
 - **Local-only.** It reads `~/.claude/` and your configured project folders and launches your terminal. **No network calls of its own, no analytics, no accounts.**
-- **`--dangerously-skip-permissions`** is in the default Claude command (a launcher for your own machine). Change `runs` in your [config](Configuration) to drop it.
+- **Permissions:** Claude runs in auto permission mode by default (`--permission-mode auto`). Opt into bypass with `permission_mode = "bypassPermissions"` in your [config](Configuration).
 
 ## A session shows a `⚠` — what does it mean?
 

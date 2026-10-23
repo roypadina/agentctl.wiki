@@ -31,7 +31,7 @@ agentctl annotations [--due]                      # everything you annotated
 agentctl --help                                   # full usage
 ```
 
-`<id>` accepts a unique prefix (≥ 4 characters). `resume` launches `claude --resume <id> --dangerously-skip-permissions` in the session's working directory.
+`<id>` accepts a unique prefix (≥ 4 characters). `resume` launches `claude --resume <id> --permission-mode auto` (or `--dangerously-skip-permissions` with `permission_mode = "bypassPermissions"`) in the session's working directory.
 
 ### `recap` — what was this session doing?
 
