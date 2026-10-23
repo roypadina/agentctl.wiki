@@ -6,6 +6,7 @@
 - [Configuration](Configuration)
 - [Architecture](Architecture)
 - [FAQ & Troubleshooting](FAQ)
+- [Feature requests and contributing](Feature-requests-and-contributing)
 
 ---
 

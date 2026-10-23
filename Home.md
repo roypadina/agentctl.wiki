@@ -18,6 +18,7 @@ agentctl -r     # Resume menu
 - **[Configuration](Configuration)** — the TOML config: groups, tools, IDE keybinds.
 - **[Architecture](Architecture)** — how it finds, decodes, and resumes sessions; the core/cli split.
 - **[FAQ & Troubleshooting](FAQ)** — the `⚠` cwd warning, Codex, privacy, "why not tmux".
+- **[Feature requests and contributing](Feature-requests-and-contributing)**: how to ask, supporters first, PR rules.
 
 ## What it does
 
