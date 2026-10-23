@@ -24,4 +24,4 @@ v0.2.0 replaced the three separate commands with a single **`agentctl`**. `brew 
 
 ## Does it work on Linux / Windows?
 
-The TUI is Node/ink so it's portable in principle, but cwd-decoding, `kill -0`/`ps` status, and the `~/.claude` layout are tuned for macOS. Linux/Windows aren't supported yet — interest welcome via an [issue](https://github.com/roypadina/agentctl/issues).
+Linux is best-effort: the same Node code runs there (clipboard via `wl-copy`/`xclip`/`xsel`, `^f` uses `xdg-open`) and CI runs the tests on Ubuntu, but it is tested daily only on macOS. Windows is not supported (`kill -0`/`ps` status and the `~/.claude` layout assume POSIX). Issues welcome at https://github.com/roypadina/agentctl/issues.

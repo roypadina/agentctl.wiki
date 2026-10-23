@@ -1,6 +1,6 @@
 # Installation
 
-> **Requires macOS** and **Node 18+**. The terminal menu runs on Node; the Homebrew cask installs Node as a dependency.
+> **Requirements:** Node 18+. Tested on macOS; Linux best-effort; Windows not supported. The Homebrew cask installs Node as a dependency.
 
 ## Homebrew (recommended)
 
@@ -15,6 +15,12 @@ This:
 - installs **Node** if you don't already have the Homebrew formula.
 
 Upgrading from 0.10 or older: `brew upgrade --cask agentctl` removes the old menu-bar app.
+
+## npm (macOS and Linux)
+
+```bash
+npm i -g @roypadina/agentctl
+```
 
 ## From source
 

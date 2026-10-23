@@ -13,7 +13,7 @@ agentctl -r     # Resume menu
 
 ## Pages
 
-- **[Installation](Installation)** — Homebrew, from source, requirements, upgrade/uninstall.
+- **[Installation](Installation)** — Homebrew, npm, from source, requirements, upgrade/uninstall.
 - **[Commands](Commands)** — `agentctl`, `-r`, subcommands, and every keyboard shortcut.
 - **[Configuration](Configuration)** — the TOML config: groups, tools, IDE keybinds.
 - **[Architecture](Architecture)** — how it finds, decodes, and resumes sessions; the core/cli split.
