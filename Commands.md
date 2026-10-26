@@ -73,6 +73,7 @@ in the menu) is then instant. `--refresh` regenerates and overwrites the cache.
 | `r` | **Recap** the highlighted session (`claude -p` · haiku, cached) |
 | `/` | Fuzzy-filter the list |
 | `s` | Full-text **search** across all transcripts |
+| `o` / `O` | **Sort** by the next column (last used · name · status · branch · work · cwd) / reverse it — the header marks it ▼ (natural) or ▲ (reversed) |
 | `^r` | Refresh sessions from disk |
 | `⇥` | Switch to **New** |
 | `?` | Help overlay |
@@ -80,5 +81,7 @@ in the menu) is then instant. `--refresh` regenerates and overwrites the cache.
 
 Highlighting a row shows a **details pane** with its full metadata (id, status, branch, started, **last
 used**, cwd) plus the recap — no need to open the session first.
+
+The **WORK** column (terminals ≥ 100 columns) shows the `~/ClaudWork/<folder>` a session worked in — the folder its own tool calls name most — for ad-hoc work started outside a repo.
 
 A **`⚠`** marks a session whose working directory couldn't be decoded with confidence — press `↵` twice to resume anyway, or use `agentctl resume <id> --cwd <path>`. See [Architecture → cwd decoding](Architecture#cwd-decoding).
