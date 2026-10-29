@@ -6,6 +6,7 @@ There's one command — **`agentctl`** — (no short alias). It opens the menu i
 agentctl          # New-session menu (default)
 agentctl -r       # Resume menu
 agentctl --resume # same as -r
+agentctl -p "the WAF deploy last week"   # Resume, already asking Claude which session you mean
 agentctl new            # same as bare agentctl
 agentctl resume         # same as -r (with an id: resume that session)
 ```
@@ -46,6 +47,25 @@ in the menu) is then instant. `--refresh` regenerates and overwrites the cache.
 | `AGENTCTL_RECAP_MODEL` | `haiku` | Model passed to `claude -p --model …` |
 | `AGENTCTL_CLAUDE_BIN` | `claude` | The agent binary recap shells out to |
 
+### `-p` — ask Claude which session it was
+
+`agentctl -p "<question>"` (or `S` in the Resume menu) lets you describe a session from memory —
+*"the one where we deployed the WAF in the past few days"*. Claude reads a compact catalog of your
+sessions (name, original title, working directory, ClaudWork folder, labels, note, first prompt, cached
+recap — never the transcripts themselves), picks the matches and says why; they list like full-text
+search hits (`↵` resume, `p` peek). Keep typing to narrow it down: follow-ups continue the same
+conversation, and `⇥` flips between the ask box and the results. With stdout piped
+(`agentctl -p … | cat`) it prints the matches instead, and exits 1 when nothing matched.
+
+The finder runs `claude -p` isolated — no tools, plugins, MCP servers, hooks or saved transcript, from an
+empty `~/.config/agentctl/find/` — so a question takes about 10 seconds on haiku and costs a fraction
+of a cent. It needs the Claude Code CLI.
+
+| Env | Default | What |
+|---|---|---|
+| `AGENTCTL_FIND_MODEL` | `haiku` | Model passed to `claude -p --model …` |
+| `AGENTCTL_CLAUDE_BIN` | `claude` | The agent binary the finder shells out to |
+
 ## Keyboard — New
 
 | Key | Action |
@@ -73,6 +93,7 @@ in the menu) is then instant. `--refresh` regenerates and overwrites the cache.
 | `r` | **Recap** the highlighted session (`claude -p` · haiku, cached) |
 | `/` | Fuzzy-filter the list |
 | `s` | Full-text **search** across all transcripts |
+| `S` | **Ask Claude** which session it was — then chat to narrow it down (`⇥` ask box ↔ results, `esc` cancel / back) |
 | `o` / `O` | **Sort** by the next column (last used · name · status · branch · work · cwd) / reverse it — the header marks it ▼ (natural) or ▲ (reversed) |
 | `^r` | Refresh sessions from disk |
 | `⇥` | Switch to **New** |
